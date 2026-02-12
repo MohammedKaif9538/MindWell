@@ -1,0 +1,160 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good evening",
+        "how are you"
+      ],
+      "responses": [
+        "Hi! I'm here to support you. How are you feeling today?",
+        "Hello! Tell me what's on your mind.",
+        "Hey! How can I help you today?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "later",
+        "talk to you later"
+      ],
+      "responses": [
+        "Take care. I'm here if you need me.",
+        "Goodbye! Remember to be kind to yourself.",
+        "See you later. Reach out anytime."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "appreciate it",
+        "that helps"
+      ],
+      "responses": [
+        "You're welcome. I'm glad I could help.",
+        "Anytime. You deserve support.",
+        "Happy to help."
+      ]
+    },
+    {
+      "tag": "stress",
+      "patterns": [
+        "i am stressed",
+        "feeling stressed",
+        "too much stress",
+        "overwhelmed",
+        "pressure is too high"
+      ],
+      "responses": [
+        "I'm sorry you're feeling stressed. Would you like to try a short breathing exercise or music therapy?",
+        "Stress can feel heavy. A quick walk, deep breathing, or a short meditation can help.",
+        "If you want, I can guide you to the Exercise or Music Therapy section."
+      ]
+    },
+    {
+      "tag": "anxiety",
+      "patterns": [
+        "i feel anxious",
+        "anxiety",
+        "panic",
+        "nervous",
+        "worried"
+      ],
+      "responses": [
+        "Anxiety can be tough. Try slowing your breathing: inhale 4 seconds, hold 4, exhale 6.",
+        "You're not alone. If you want, I can share a grounding exercise.",
+        "Would you like calming music or a short exercise routine?"
+      ]
+    },
+    {
+      "tag": "sleep",
+      "patterns": [
+        "can't sleep",
+        "insomnia",
+        "trouble sleeping",
+        "sleep problems"
+      ],
+      "responses": [
+        "A consistent sleep routine helps. Try winding down with calm music and no screens 30 minutes before bed.",
+        "Deep breathing or light stretching before bed can improve sleep quality.",
+        "If you'd like, the Music Therapy section can help you relax."
+      ]
+    },
+    {
+      "tag": "music_therapy",
+      "patterns": [
+        "music therapy",
+        "relaxing music",
+        "meditation music",
+        "soothing music"
+      ],
+      "responses": [
+        "You can open the Music Therapy section to start a calming session.",
+        "Soothing music can reduce stress. Want me to guide you to Music Therapy?",
+        "Try a short 5–10 minute session with gentle music and slow breathing."
+      ]
+    },
+    {
+      "tag": "exercise",
+      "patterns": [
+        "exercise",
+        "workout",
+        "stretching",
+        "yoga",
+        "physical activity"
+      ],
+      "responses": [
+        "Light exercise can help with mood and stress. The Exercise section has guided routines.",
+        "Would you like a short stretch routine to get started?",
+        "Movement helps. Try the Exercise Recommendations section."
+      ]
+    },
+    {
+      "tag": "services",
+      "patterns": [
+        "what can you do",
+        "services",
+        "features",
+        "help me",
+        "what is available"
+      ],
+      "responses": [
+        "I can guide you to Stress Analysis, Stress Detection, Music Therapy, Exercises, and the Chatbot.",
+        "We offer stress analysis charts, detection, music therapy, and exercise guidance.",
+        "You can explore services like stress detection, music therapy, and exercises."
+      ]
+    },
+    {
+      "tag": "helpline",
+      "patterns": [
+        "helpline",
+        "doctor",
+        "consultation",
+        "consult",
+        "contact doctor",
+        "need a doctor",
+        "see a doctor",
+        "book appointment",
+        "appointment",
+        "need help",
+        "emergency",
+        "urgent help",
+        "talk to someone"
+      ],
+      "responses": [
+        "If you need immediate support, contact a local emergency number. You can also reach 080 2572 2573 or +91 901 9708133.",
+        "You're not alone. If you need urgent help, please contact a local helpline or emergency services.",
+        "For urgent support, contact your local emergency number or a nearby helpline."
+      ]
+    }
+  ]
+}

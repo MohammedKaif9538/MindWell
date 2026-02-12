@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Video - MindWell</title>
+    <link rel="icon" href="{{url_for('static', filename='logo.png')}}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .video-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        width: 100%;
+        max-width: 900px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .video-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .video-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .close-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+    }
+
+    .video-content {
+        padding: 30px;
+    }
+
+    .video-player {
+        width: 100%;
+        height: 400px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .video-player iframe {
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        border: none;
+    }
+
+    .video-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-cancel {
+        background: #f44336;
+        color: white;
+        flex: 1;
+    }
+
+    .btn-cancel:hover {
+        background: #d32f2f;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+    }
+
+    .btn-next {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        flex: 1;
+    }
+
+    .btn-next:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .video-info {
+        background: #f8f9ff;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .video-info h3 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 18px;
+    }
+
+    .video-info p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .video-player {
+            height: 250px;
+        }
+        .video-controls {
+            flex-direction: column;
+        }
+        .video-content {
+            padding: 20px;
+        }
+    }
+</style>
+<body>
+    <div class="video-container">
+        <div class="video-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="{{url_for('static', filename='logo.png')}}" alt="MindWell Logo" style="width: 40px; height: 40px;">
+                <h1><i class="fas fa-play-circle"></i> MindWell Videos</h1>
+            </div>
+            <button class="close-btn" onclick="goHome()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="video-content">
+            <div class="video-info">
+                <h3>Mental Health Awareness</h3>
+                <p>Learn about mental health, stress management, and wellness techniques to improve your overall well-being.</p>
+            </div>
+
+            <div class="video-player">
+                <iframe id="videoFrame" src="https://www.youtube.com/embed/DEGbZQ3pIFM" allowfullscreen></iframe>
+            </div>
+
+            <div class="video-controls">
+                <a href="/" class="btn btn-cancel">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+                <button class="btn btn-next" onclick="nextVideo()">
+                    <i class="fas fa-forward"></i>
+                    Next Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const videos = [
+            "https://www.youtube.com/embed/DEGbZQ3pIFM",
+            "https://www.youtube.com/embed/XiCrniLQGYc",
+            "https://www.youtube.com/embed/qUz93CyNIz0"
+        ];
+        
+        let currentVideoIndex = 0;
+
+        function nextVideo() {
+            currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+            document.getElementById('videoFrame').src = videos[currentVideoIndex];
+        }
+
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                goHome();
+            } else if (e.key === 'ArrowRight') {
+                nextVideo();
+            }
+        });
+    </script>
+</body>
+</html>
